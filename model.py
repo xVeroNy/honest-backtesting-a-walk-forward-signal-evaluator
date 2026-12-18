@@ -14,3 +14,20 @@ def to_log_returns(prices):
     p = np.asarray(prices, dtype=float)
     return np.diff(np.log(p))
 
+# Step 2 - rolling_zscore
+import numpy as np
+
+def rolling_zscore(x, window):
+    # TODO: causal rolling z-score; first window-1 entries are np.nan
+    # TODO: a window with zero standard deviation scores 0.0
+    z = np.full(len(x), np.nan)
+
+    for t in range(window - 1, len(x)):
+        w = x[t+1-window: t+1]
+        if w.std() == 0:
+            z[t] = 0
+        else:
+            z[t] = (x[t] - w.mean()) / w.std()
+    
+    return z
+
