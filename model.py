@@ -64,3 +64,20 @@ def audit_features(feature_fns, x):
     # TODO: return {name: has_lookahead(fn, x)} for every entry
     return {name: has_lookahead(fn, x) for name, fn in feature_fns.items()}
 
+# Step 6 - purged_walk_forward_splits
+import numpy as np
+
+def purged_walk_forward_splits(n_samples, n_splits, embargo):
+    # TODO: expanding-window splits with an embargo gap before each test block
+    fold_size = n_samples // (n_splits + 1)
+    splits = []
+
+    for k in range(1, n_splits + 1):
+        start = k * fold_size
+        end = n_samples if k == n_splits else (k + 1) * fold_size
+        test = np.arange(start, end)
+        train = np.arange(0, max(start - embargo, 0))
+        splits.append((train, test))
+        
+    return splits
+
