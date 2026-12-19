@@ -106,8 +106,5 @@ def r2_score(y_true, y_pred):
     ss_tot = np.sum((y_true - y_mean) ** 2)
     ss_res = np.sum((y_true - y_pred) ** 2)
     
-    if ss_tot == 0:
-        return 0.0
-    else:
-        return 1 - ss_res / ss_tot
+    return 0.0 if ss_tot == 0 else 1 - ss_res / ss_tot
 
