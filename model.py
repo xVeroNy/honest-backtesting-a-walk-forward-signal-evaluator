@@ -108,3 +108,21 @@ def r2_score(y_true, y_pred):
     
     return 0.0 if ss_tot == 0 else 1 - ss_res / ss_tot
 
+# Step 10 - information_coefficient
+import numpy as np
+
+def information_coefficient(y_true, y_pred):
+    # TODO: Pearson correlation; return 0.0 if either input has zero variance
+    y_mean = np.mean(y_true)
+    y_pred_mean = np.mean(y_pred)
+    dt = y_true 
+    dp = y_pred
+
+    if np.var(y_true) == 0 or np.var(y_pred) == 0:
+        return 0.0
+    else:
+        numerator = np.sum((y_true - y_mean) * (y_pred - y_pred_mean))
+        denominator = np.sqrt(np.sum((y_true - y_mean) ** 2))* np.sqrt(np.sum((y_pred - y_pred_mean) ** 2))
+        ic = numerator / denominator
+        return ic
+
