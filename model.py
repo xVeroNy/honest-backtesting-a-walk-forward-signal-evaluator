@@ -57,3 +57,10 @@ def has_lookahead(feature_fn, x):
     
     return changed
 
+# Step 5 - audit_features
+import numpy as np
+
+def audit_features(feature_fns, x):
+    # TODO: return {name: has_lookahead(fn, x)} for every entry
+    return {name: has_lookahead(fn, x) for name, fn in feature_fns.items()}
+
