@@ -135,6 +135,5 @@ def sharpe_ratio(returns, periods_per_year):
     if len(returns) < 2 or np.std(returns, ddof=1) == 0:
         return 0.0
     else:
-        S = np.mean(returns) / np.std(returns, ddof=1) * np.sqrt(periods_per_year)
-        return S
+        return np.mean(returns) / np.std(returns, ddof=1) * np.sqrt(periods_per_year)
 
