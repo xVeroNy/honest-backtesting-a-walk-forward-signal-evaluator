@@ -81,3 +81,12 @@ def purged_walk_forward_splits(n_samples, n_splits, embargo):
         
     return splits
 
+# Step 7 - fit_ols
+import numpy as np
+
+def fit_ols(X, y):
+    # TODO: prepend an intercept column and return the least-squares coefficients
+    X1 = np.column_stack([np.ones(len(X)), X])
+    
+    return np.linalg.lstsq(X1, y, rcond=None)[0]
+
