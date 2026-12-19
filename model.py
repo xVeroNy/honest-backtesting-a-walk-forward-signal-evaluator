@@ -31,3 +31,16 @@ def rolling_zscore(x, window):
     
     return z
 
+# Step 3 - momentum_feature
+import numpy as np
+
+def momentum_feature(prices, lookback):
+    # TODO: ln(p_t / p_{t-lookback}); entries before index lookback are np.nan
+    p = np.asarray(prices, dtype=float)
+    m = np.full(len(p), np.nan)
+
+    for t in range(lookback, len(p)):
+        m[t] = np.log(p[t] / p[t - lookback])
+
+    return m
+
