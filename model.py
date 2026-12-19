@@ -126,3 +126,15 @@ def information_coefficient(y_true, y_pred):
         ic = numerator / denominator
         return ic
 
+# Step 11 - sharpe_ratio
+import numpy as np
+
+def sharpe_ratio(returns, periods_per_year):
+    # TODO: mean / std(ddof=1) * sqrt(periods_per_year)
+    # TODO: return 0.0 for zero volatility or fewer than two observations
+    if len(returns) < 2 or np.std(returns, ddof=1) == 0:
+        return 0.0
+    else:
+        S = np.mean(returns) / np.std(returns, ddof=1) * np.sqrt(periods_per_year)
+        return S
+
