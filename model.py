@@ -146,8 +146,7 @@ def walk_forward_predict(X, y, splits):
     preds = np.full(len(y), np.nan)
 
     for train_idx, test_idx in splits:
-        if len(train_idx) == 0:
-            continue
+        if len(train_idx) == 0: continue
         coef = fit_ols(X[train_idx], y[train_idx])
         preds[test_idx] = predict_ols(X[test_idx], coef) 
 
