@@ -21,6 +21,7 @@ python scaffold.py
 - [x] **9.** r2_score
 - [x] **10.** information_coefficient
 - [x] **11.** sharpe_ratio
+- [x] **12.** walk_forward_predict
 
 ---
 

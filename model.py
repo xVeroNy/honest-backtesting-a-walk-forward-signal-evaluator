@@ -137,3 +137,19 @@ def sharpe_ratio(returns, periods_per_year):
     else:
         return np.mean(returns) / np.std(returns, ddof=1) * np.sqrt(periods_per_year)
 
+# Step 12 - walk_forward_predict
+import numpy as np
+
+def walk_forward_predict(X, y, splits):
+    # TODO: NaN-filled output; for each split fit on train rows and predict test rows
+    # TODO: skip folds whose training set is empty
+    preds = np.full(len(y), np.nan)
+
+    for train_idx, test_idx in splits:
+        if len(train_idx) == 0:
+            continue
+        coef = fit_ols(X[train_idx], y[train_idx])
+        preds[test_idx] = predict_ols(X[test_idx], coef) 
+
+    return preds
+
