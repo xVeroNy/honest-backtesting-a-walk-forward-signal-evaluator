@@ -171,3 +171,22 @@ def strategy_returns(positions, forward_returns, cost_bps):
     
     return gross - turnover * cost_bps / 10000
 
+# Step 15 - permutation_pvalue
+import numpy as np
+
+def permutation_pvalue(positions, forward_returns, n_permutations, seed):
+    # TODO: observed = mean(positions * forward_returns)
+    # TODO: permute forward_returns with default_rng(seed), count >= observed
+    # TODO: return (count + 1) / (n_permutations + 1)
+    observed = np.mean(positions * forward_returns)
+    rng = np.random.default_rng(seed)
+    count = 0
+
+    for _ in range(n_permutations):
+        shuffled = rng.permutation(forward_returns)
+        stat = np.mean(positions * shuffled)
+        if stat >= observed:
+            count += 1
+    
+    return (count + 1) / (n_permutations + 1)
+
