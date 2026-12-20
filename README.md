@@ -22,6 +22,7 @@ python scaffold.py
 - [x] **10.** information_coefficient
 - [x] **11.** sharpe_ratio
 - [x] **12.** walk_forward_predict
+- [x] **13.** positions_from_predictions
 
 ---
 
