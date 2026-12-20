@@ -23,6 +23,7 @@ python scaffold.py
 - [x] **11.** sharpe_ratio
 - [x] **12.** walk_forward_predict
 - [x] **13.** positions_from_predictions
+- [x] **14.** strategy_returns
 
 ---
 

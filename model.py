@@ -159,3 +159,15 @@ def positions_from_predictions(preds, threshold):
     # TODO: sign(pred) where abs(pred) >= threshold, else 0.0; NaN maps to 0.0
     return np.where(np.abs(preds) >= threshold, np.sign(preds), 0.0)
 
+# Step 14 - strategy_returns
+import numpy as np
+
+def strategy_returns(positions, forward_returns, cost_bps):
+    # TODO: gross = positions * forward_returns
+    # TODO: turnover = abs(pos_t - pos_{t-1}) with pos_{-1} = 0
+    # TODO: subtract turnover * cost_bps / 10000
+    gross = positions * forward_returns
+    turnover = np.abs(np.diff(positions, prepend=0))
+    
+    return gross - turnover * cost_bps / 10000
+
