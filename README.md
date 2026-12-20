@@ -26,6 +26,7 @@ python scaffold.py
 - [x] **14.** strategy_returns
 - [x] **15.** permutation_pvalue
 - [x] **16.** deflate_pvalue
+- [x] **17.** backtest_report
 
 ---
 

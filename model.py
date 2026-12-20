@@ -197,3 +197,23 @@ def deflate_pvalue(p_value, n_trials):
     # TODO: Bonferroni adjustment, capped at 1.0
     return min(1.0, p_value * n_trials)
 
+# Step 17 - backtest_report
+import numpy as np
+
+def backtest_report(net_returns, oos_pred, y_true, p_value, n_trials, periods_per_year):
+    # TODO: assemble n_periods, sharpe, ic, oos_r2, p_value, deflated_p_value, verdict
+    # TODO: ic and oos_r2 use only positions where oos_pred is not NaN
+    mask = ~np.isnan(oos_pred)
+    oos_r2 = r2_score(y_true[mask], oos_pred[mask])
+    ic = information_coefficient(y_true[mask], oos_pred[mask])
+    sharpe = sharpe_ratio(net_returns, periods_per_year)
+    deflated = deflate_pvalue(p_value, n_trials)
+
+    return {"n_periods": int(len(net_returns)),
+            "sharpe": round(sharpe, 4),
+            "ic": round(ic, 4),
+            "oos_r2": round(oos_r2, 4),
+            "p_value": round(p_value, 4),
+            "deflated_p_value": round(deflated, 4),
+            "verdict": "keep" if deflated < 0.05 else "reject"}
+
