@@ -66,7 +66,7 @@ def has_lookahead(feature_fn, x):
 import numpy as np
 
 def audit_features(feature_fns, x):
-    # TODO: return {name: has_lookahead(fn, x)} for every entry
+    """Return {name: has_lookahead(fn, x)} for every feature function."""
     return {name: has_lookahead(fn, x) for name, fn in feature_fns.items()}
 
 # Step 6 - purged_walk_forward_splits
