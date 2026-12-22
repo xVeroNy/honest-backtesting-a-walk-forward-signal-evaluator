@@ -18,8 +18,11 @@ def to_log_returns(prices):
 import numpy as np
 
 def rolling_zscore(x, window):
-    # TODO: causal rolling z-score; first window-1 entries are np.nan
-    # TODO: a window with zero standard deviation scores 0.0
+    """Return the causal rolling z-score of x.
+
+    The first window - 1 entries are NaN.
+    A window with zero standard deviation scores 0.0.
+    """
     z = np.full(len(x), np.nan)
 
     for t in range(window - 1, len(x)):
