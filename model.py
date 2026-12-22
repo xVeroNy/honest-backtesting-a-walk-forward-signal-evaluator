@@ -106,7 +106,7 @@ def predict_ols(X, coef):
 import numpy as np
 
 def r2_score(y_true, y_pred):
-    # TODO: 1 - SS_res / SS_tot, returning 0.0 when SS_tot is 0
+    """Return 1 - SS_res / SS_tot, or 0.0 when SS_tot is 0."""
     y_mean = np.mean(y_true)
     ss_tot = np.sum((y_true - y_mean) ** 2)
     ss_res = np.sum((y_true - y_pred) ** 2)
