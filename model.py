@@ -99,7 +99,7 @@ def fit_ols(X, y):
 import numpy as np
 
 def predict_ols(X, coef):
-    # TODO: intercept is coef[0]; slopes are coef[1:]
+    """Return OLS predictions, where coef[0] is the intercept and coef[1:] are the slopes."""
     return coef[0] + X @ coef[1:]
 
 # Step 9 - r2_score
