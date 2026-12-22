@@ -148,8 +148,10 @@ def sharpe_ratio(returns, periods_per_year):
 import numpy as np
 
 def walk_forward_predict(X, y, splits):
-    # TODO: NaN-filled output; for each split fit on train rows and predict test rows
-    # TODO: skip folds whose training set is empty
+    """Fit on the train rows of each split and predict its test rows.
+
+    Rows without a prediction are NaN. Folds with an empty training set are skipped.
+    """
     preds = np.full(len(y), np.nan)
 
     for train_idx, test_idx in splits:
