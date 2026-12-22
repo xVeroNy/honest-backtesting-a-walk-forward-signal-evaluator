@@ -172,9 +172,11 @@ def positions_from_predictions(preds, threshold):
 import numpy as np
 
 def strategy_returns(positions, forward_returns, cost_bps):
-    # TODO: gross = positions * forward_returns
-    # TODO: turnover = abs(pos_t - pos_{t-1}) with pos_{-1} = 0
-    # TODO: subtract turnover * cost_bps / 10000
+    """Return strategy returns net of transaction costs.
+
+    Turnover is abs(pos_t - pos_{t-1}), starting from a flat position,
+    and costs cost_bps basis points per unit traded.
+    """
     gross = positions * forward_returns
     turnover = np.abs(np.diff(positions, prepend=0))
     
