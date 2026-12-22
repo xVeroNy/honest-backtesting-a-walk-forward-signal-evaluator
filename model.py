@@ -117,7 +117,7 @@ def r2_score(y_true, y_pred):
 import numpy as np
 
 def information_coefficient(y_true, y_pred):
-    # TODO: Pearson correlation; return 0.0 if either input has zero variance
+    """Return the Pearson correlation, or 0.0 if either input has zero variance."""
     y_mean = np.mean(y_true)
     y_pred_mean = np.mean(y_pred)
     dt = y_true 
