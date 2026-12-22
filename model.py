@@ -51,8 +51,10 @@ def momentum_feature(prices, lookback):
 import numpy as np
 
 def has_lookahead(feature_fn, x):
-    # TODO: perturb only the last element of a copy of x
-    # TODO: return True if any earlier output value changed (NaN counts as equal to NaN)
+    """Return True if changing the last element of x changes any earlier feature value.
+
+    NaN counts as equal to NaN.
+    """
     base = feature_fn(x)
     perturbed = x.copy()
     perturbed[-1] += 1000
