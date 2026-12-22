@@ -165,7 +165,7 @@ def walk_forward_predict(X, y, splits):
 import numpy as np
 
 def positions_from_predictions(preds, threshold):
-    # TODO: sign(pred) where abs(pred) >= threshold, else 0.0; NaN maps to 0.0
+    """Return sign(pred) where abs(pred) >= threshold, else 0.0; NaN maps to 0.0."""
     return np.where(np.abs(preds) >= threshold, np.sign(preds), 0.0)
 
 # Step 14 - strategy_returns
