@@ -10,7 +10,7 @@ import numpy as np
 import numpy as np
 
 def to_log_returns(prices):
-    # TODO: return ln(p_t) - ln(p_{t-1}) as an array of length len(prices) - 1
+    """Return log returns ln(p_t) - ln(p_{t-1}) as an array of length len(prices) - 1."""
     p = np.asarray(prices, dtype=float)
     return np.diff(np.log(p))
 
