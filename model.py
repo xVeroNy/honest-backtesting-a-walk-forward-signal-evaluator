@@ -135,8 +135,10 @@ def information_coefficient(y_true, y_pred):
 import numpy as np
 
 def sharpe_ratio(returns, periods_per_year):
-    # TODO: mean / std(ddof=1) * sqrt(periods_per_year)
-    # TODO: return 0.0 for zero volatility or fewer than two observations
+    """Return the annualized Sharpe ratio, mean / std(ddof=1) * sqrt(periods_per_year).
+
+    Returns 0.0 for zero volatility or fewer than two observations.
+    """
     if len(returns) < 2 or np.std(returns, ddof=1) == 0:
         return 0.0
     else:
