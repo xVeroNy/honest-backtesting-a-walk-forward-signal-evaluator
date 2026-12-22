@@ -73,7 +73,7 @@ def audit_features(feature_fns, x):
 import numpy as np
 
 def purged_walk_forward_splits(n_samples, n_splits, embargo):
-    # TODO: expanding-window splits with an embargo gap before each test block
+    """Return expanding-window (train, test) splits with an embargo gap before each test block."""
     fold_size = n_samples // (n_splits + 1)
     splits = []
 
