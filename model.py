@@ -186,9 +186,12 @@ def strategy_returns(positions, forward_returns, cost_bps):
 import numpy as np
 
 def permutation_pvalue(positions, forward_returns, n_permutations, seed):
-    # TODO: observed = mean(positions * forward_returns)
-    # TODO: permute forward_returns with default_rng(seed), count >= observed
-    # TODO: return (count + 1) / (n_permutations + 1)
+    """Return the one-sided permutation p-value of the mean gross strategy return.
+
+    Shuffles forward_returns n_permutations times and returns
+    (count + 1) / (n_permutations + 1), where count is the number of shuffles
+    that do at least as well as the observed mean.
+    """
     observed = np.mean(positions * forward_returns)
     rng = np.random.default_rng(seed)
     count = 0
