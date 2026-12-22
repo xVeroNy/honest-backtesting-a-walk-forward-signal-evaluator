@@ -215,8 +215,10 @@ def deflate_pvalue(p_value, n_trials):
 import numpy as np
 
 def backtest_report(net_returns, oos_pred, y_true, p_value, n_trials, periods_per_year):
-    # TODO: assemble n_periods, sharpe, ic, oos_r2, p_value, deflated_p_value, verdict
-    # TODO: ic and oos_r2 use only positions where oos_pred is not NaN
+    """Return a summary dict with performance metrics, p-values and a keep/reject verdict.
+
+    ic and oos_r2 use only positions where oos_pred is not NaN.
+    """
     mask = ~np.isnan(oos_pred)
     oos_r2 = r2_score(y_true[mask], oos_pred[mask])
     ic = information_coefficient(y_true[mask], oos_pred[mask])
