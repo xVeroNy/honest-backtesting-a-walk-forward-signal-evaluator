@@ -208,7 +208,7 @@ def permutation_pvalue(positions, forward_returns, n_permutations, seed):
 import numpy as np
 
 def deflate_pvalue(p_value, n_trials):
-    # TODO: Bonferroni adjustment, capped at 1.0
+    """Return the Bonferroni-adjusted p-value, capped at 1.0."""
     return min(1.0, p_value * n_trials)
 
 # Step 17 - backtest_report
